@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria University | Nexus of Learning & Innovation</title>
+    <meta name="description" content="Welcome to Aetheria University, a world-class higher education institution pioneering research, engineering, and modern technology through experiential learning and cutting-edge labs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-area" aria-label="Aetheria University Home">
+                <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span class="logo-text">AETHERIA<span class="accent-text">.</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#about" class="nav-link">Overview</a>
+                <a href="#programs" class="nav-link">Academics</a>
+                <a href="#labs" class="nav-link">Modern Labs</a>
+                <a href="#interactive-hub" class="nav-link">Interactive Portal</a>
+                <a href="#campus-gallery" class="nav-link">Campus</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark/Light Mode">
+                    <!-- Sun Icon (Light Mode) -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (Dark Mode) -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="open-apply-btn" class="btn btn-primary glow-btn">Quick Apply</button>
+                <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Toggle Navigation Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <span class="logo-text">AETHERIA<span class="accent-text">.</span></span>
+            <button id="close-drawer-btn" class="icon-btn" aria-label="Close Menu">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="drawer-nav">
+            <a href="#about" class="drawer-link">Overview</a>
+            <a href="#programs" class="drawer-link">Academics</a>
+            <a href="#labs" class="drawer-link">Modern Labs</a>
+            <a href="#interactive-hub" class="drawer-link">Interactive Portal</a>
+            <a href="#campus-gallery" class="drawer-link">Campus</a>
+            <button id="drawer-apply-btn" class="btn btn-primary btn-full">Quick Apply</button>
+        </nav>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="container hero-container">
+                <div class="hero-content fade-in-up">
+                    <div class="badge-container">
+                        <span class="hero-badge"><span class="badge-dot"></span>Ranked #1 in Innovation</span>
+                    </div>
+                    <h1 class="hero-title">Shaping the Future of <span class="gradient-text">Minds & Technology</span></h1>
+                    <p class="hero-subtitle">Step into Aetheria University. Experience research-driven academics, state-of-the-art laboratory systems, and an interactive learning portal designed for tomorrow's visionaries.</p>
+                    <div class="hero-actions">
+                        <a href="#programs" class="btn btn-primary btn-lg glow-btn">Explore Programs</a>
+                        <a href="#interactive-hub" class="btn btn-secondary btn-lg">Estimate Tuition</a>
+                    </div>
+                </div>
+
+                <!-- Floating Metrics Dashboard -->
+                <div class="hero-dashboard fade-in-up delay-200">
+                    <div class="glass-card dashboard-card">
+                        <div class="dashboard-pattern"></div>
+                        <div class="dashboard-header">
+                            <div class="indicator-group">
+                                <span class="indicator-dot green"></span>
+                                <span class="indicator-dot yellow"></span>
+                                <span class="indicator-dot red"></span>
+                            </div>
+                            <span class="system-status">SYSTEMS: ONLINE</span>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-icon-wrap">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="metric-info">
+                                    <h3 class="metric-number" data-target="98">0%</h3>
+                                    <p class="metric-label">Career Placement</p>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon-wrap">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                </div>
+                                <div class="metric-info">
+                                    <h3 class="metric-number" data-target="15">0M+</h3>
+                                    <p class="metric-label">Annual Research Grants</p>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon-wrap">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </div>
+                                <div class="metric-info">
+                                    <h3 class="metric-number" data-target="12">1:0</h3>
+                                    <p class="metric-label">Faculty-to-Student Ratio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <a href="#about" aria-label="Scroll down to Overview">
+                    <span class="mouse-icon">
+                        <span class="scroll-wheel"></span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- OVERVIEW / ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="section-header center-align">
+                    <span class="section-tag font-alt">PIONEERING HIGHER ED</span>
+                    <h2 class="section-title">The Aetheria Distinction</h2>
+                    <p class="section-subtitle">We bridge the gap between abstract science and real-world technology. Aetheria provides an environment where ideas crystallize into solutions.</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="glass-card feature-card scroll-reveal">
+                        <div class="feature-icon-box">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">World-Class Faculty</h3>
+                        <p class="feature-description">Learn directly from leading scientists, industry analysts, and venture engineers working on pioneering discoveries.</p>
+                    </div>
+
+                    <div class="glass-card feature-card scroll-reveal delay-100">
+                        <div class="feature-icon-box">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Advanced Computing Lab</h3>
+                        <p class="feature-description">Gain hands-on experience in specialized GPU supercomputing clusters, artificial intelligence modeling, and neural simulation hubs.</p>
+                    </div>
+
+                    <div class="glass-card feature-card scroll-reveal delay-200">
+                        <div class="feature-icon-box">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Accelerated Degrees</h3>
+                        <p class="feature-description">Our industry-aligned curriculums allow dedicated students to graduate ahead of schedule through fast-track MSBA & Engineering routes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC PROGRAMS EXPLORER -->
+        <section class="programs-section" id="programs">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag font-alt">DISCIPLINARY EXCELLENCE</span>
+                    <h2 class="section-title">Academic Departments</h2>
+                    <p class="section-subtitle">Unlock specialized domains led by pioneering professors and research groups.</p>
+                </div>
+
+                <!-- Program Filter Tabs -->
+                <div class="filter-tabs-wrapper scroll-reveal">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Fields</button>
+                        <button class="filter-tab" data-filter="tech">Engineering & Tech</button>
+                        <button class="filter-tab" data-filter="business">Business & Analytics</button>
+                        <button class="filter-tab" data-filter="design">Creative & Design</button>
+                    </div>
+                </div>
+
+                <!-- Programs Grid -->
+                <div class="programs-grid scroll-reveal">
+                    <!-- Tech Program 1 -->
+                    <div class="glass-card program-card" data-category="tech">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">UNDERGRADUATE</div>
+                        <h3 class="program-title">B.S. Software & Neural Systems</h3>
+                        <p class="program-desc">Study the synthesis of software engineering, neural networks, and generative cognitive systems designed for scalable cloud infrastructures.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">4 Years</span>
+                            <span class="meta-tag">Full-Time</span>
+                            <button class="learn-more-btn" aria-label="Learn more about B.S. Software & Neural Systems">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Business Program 1 -->
+                    <div class="glass-card program-card" data-category="business">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">GRADUATE / ACCELERATED</div>
+                        <h3 class="program-title">M.S. Business Analytics (MSBA)</h3>
+                        <p class="program-desc">Equip yourself with financial mathematics, decision modeling, predictive optimization, and data-centric organizational strategy.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">18 Months</span>
+                            <span class="meta-tag">STEM Designated</span>
+                            <button class="learn-more-btn" aria-label="Learn more about M.S. Business Analytics">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tech Program 2 -->
+                    <div class="glass-card program-card" data-category="tech">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">GRADUATE</div>
+                        <h3 class="program-title">M.S. Robotics & Cybernetic Systems</h3>
+                        <p class="program-desc">A deep dive into control interfaces, machine kinematics, sensing architectures, and autonomous decision pipelines.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">2 Years</span>
+                            <span class="meta-tag">Thesis/Research</span>
+                            <button class="learn-more-btn" aria-label="Learn more about M.S. Robotics">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Design Program 1 -->
+                    <div class="glass-card program-card" data-category="design">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">UNDERGRADUATE</div>
+                        <h3 class="program-title">B.A. Immersive Design & VR Systems</h3>
+                        <p class="program-desc">Master the craft of spatial layouts, user behavior loops in virtual realms, cognitive mapping, and interactive graphic design.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">4 Years</span>
+                            <span class="meta-tag">Co-Op Term</span>
+                            <button class="learn-more-btn" aria-label="Learn more about B.A. Immersive Design">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Business Program 2 -->
+                    <div class="glass-card program-card" data-category="business">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">UNDERGRADUATE</div>
+                        <h3 class="program-title">B.S. Quantitative Finance</h3>
+                        <p class="program-desc">Blend mathematics, statistics, algorithmic trading strategies, and risk modeling tools with next-generation portfolio software systems.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">4 Years</span>
+                            <span class="meta-tag">Internship Pack</span>
+                            <button class="learn-more-btn" aria-label="Learn more about B.S. Quantitative Finance">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Design Program 2 -->
+                    <div class="glass-card program-card" data-category="design">
+                        <div class="card-bg-gradient"></div>
+                        <div class="program-type">GRADUATE</div>
+                        <h3 class="program-title">M.S. Human-Computer Architecture</h3>
+                        <p class="program-desc">Study cognitive feedback loops, tactile sensory inputs, biomimetic design layouts, and accessibility interfaces for software networks.</p>
+                        <div class="program-footer">
+                            <span class="meta-tag">2 Years</span>
+                            <span class="meta-tag">UX Lab Focus</span>
+                            <button class="learn-more-btn" aria-label="Learn more about M.S. Human-Computer Architecture">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODERN LABS SECTION -->
+        <section class="labs-section" id="labs">
+            <div class="labs-glow"></div>
+            <div class="container">
+                <div class="section-header center-align">
+                    <span class="section-tag font-alt">INFRASTRUCTURE OF TOMORROW</span>
+                    <h2 class="section-title">State-of-the-Art Research Labs</h2>
+                    <p class="section-subtitle">Empowering discoveries with institutional facilities that transcend the digital divide.</p>
+                </div>
+
+                <div class="labs-showcase scroll-reveal">
+                    <!-- Interactive Slide Showcase -->
+                    <div class="labs-carousel">
+                        <div class="lab-slide active" data-lab="0">
+                            <div class="lab-media">
+                                <div class="lab-visual-mock lab-quantum">
+                                    <div class="circulating-nodes"></div>
+                                    <div class="core-node"></div>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <span class="lab-number">LAB 01</span>
+                                <h3 class="lab-name">Quantum & Quantum-Inspired Computing Lab</h3>
+                                <p class="lab-desc">Equipped with custom helium cooling rigs and high-performance tensor cluster arrays, researchers here formulate next-generation cryptographic tools and algorithmic optimization parameters.</p>
+                                <ul class="lab-specs">
+                                    <li><strong>Hardware:</strong> 128-Qubit Cryogenic Processing Core & Tensor Clusters</li>
+                                    <li><strong>Active Fields:</strong> Homomorphic Encryption, Combinatorial Optimization</li>
+                                    <li><strong>Lead Researcher:</strong> Dr. Evelyn Vance, PhD</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lab-slide" data-lab="1">
+                            <div class="lab-media">
+                                <div class="lab-visual-mock lab-cybernetics">
+                                    <div class="robotic-arm-mock"></div>
+                                    <div class="radar-scan"></div>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <span class="lab-number">LAB 02</span>
+                                <h3 class="lab-name">Advanced Robotics & Cybernetic Sandbox</h3>
+                                <p class="lab-desc">A specialized test track designed for multi-terrain autonomous vehicles and cooperative multi-agent drone fleets utilizing real-time Lidar mapping systems.</p>
+                                <ul class="lab-specs">
+                                    <li><strong>Hardware:</strong> Quadruped Research Units, 3D LiDAR Sensor Fields</li>
+                                    <li><strong>Active Fields:</strong> Multi-Agent Cooperation, Real-time Odometry</li>
+                                    <li><strong>Lead Researcher:</strong> Prof. Marcus Chen</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lab-slide" data-lab="2">
+                            <div class="lab-media">
+                                <div class="lab-visual-mock lab-genetics">
+                                    <div class="dna-helix-mock">
+                                        <div class="strand strand-1"></div>
+                                        <div class="strand strand-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <span class="lab-number">LAB 03</span>
+                                <h3 class="lab-name">Computational Bio-Genetics Center</h3>
+                                <p class="lab-desc">Focuses on machine-learning-driven protein structure prediction, genomic sequence analysis, and synthetic bio-molecular design matrices to solve modern medical puzzles.</p>
+                                <ul class="lab-specs">
+                                    <li><strong>Hardware:</strong> Super-resolution Spectrometers, 4x GPU sequencing nodes</li>
+                                    <li><strong>Active Fields:</strong> DeepFold Modeling, Targeted Gene-delivery</li>
+                                    <li><strong>Lead Researcher:</strong> Dr. Alyssa Patel</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <div class="carousel-navigation">
+                        <button class="nav-control-btn prev" aria-label="Previous Lab">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                        </button>
+                        <div class="carousel-indicators">
+                            <span class="indicator active" data-index="0"></span>
+                            <span class="indicator" data-index="1"></span>
+                            <span class="indicator" data-index="2"></span>
+                        </div>
+                        <button class="nav-control-btn next" aria-label="Next Lab">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE HUB (QUIZ & CALCULATOR) -->
+        <section class="interactive-hub" id="interactive-hub">
+            <div class="container">
+                <div class="section-header center-align">
+                    <span class="section-tag font-alt">AETHERIA INTERACTIVE</span>
+                    <h2 class="section-title">Student Entry Gateway</h2>
+                    <p class="section-subtitle">Take an active role. Determine your ideal study path or calculate real-time estimated academic tuition.</p>
+                </div>
+
+                <div class="hub-widget-wrap scroll-reveal">
+                    <!-- Header Switch Tabs -->
+                    <div class="hub-nav-tabs">
+                        <button class="hub-tab active" data-target="quiz-pane">
+                            <svg class="tab-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Academic Path Quiz
+                        </button>
+                        <button class="hub-tab" data-target="calc-pane">
+                            <svg class="tab-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                <line x1="9" y1="9" x2="15" y2="9"></line>
+                                <line x1="9" y1="13" x2="15" y2="13"></line>
+                                <line x1="9" y1="17" x2="15" y2="17"></line>
+                            </svg>
+                            Tuition Estimator
+                        </button>
+                    </div>
+
+                    <!-- Glassmorphic Widget Container -->
+                    <div class="glass-card hub-card">
+                        <!-- QUIZ PANE -->
+                        <div class="hub-pane active" id="quiz-pane">
+                            <div class="quiz-container">
+                                <!-- Start State -->
+                                <div class="quiz-step active" id="quiz-step-start">
+                                    <div class="quiz-intro">
+                                        <div class="compass-wrap">
+                                            <svg class="animated-compass" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                                            </svg>
+                                        </div>
+                                        <h3>Find Your Future Department</h3>
+                                        <p>Answer three basic multiple-choice questions, and Aetheria's cognitive modeling logic will suggest the academic department aligned with your vision.</p>
+                                        <button class="btn btn-primary start-quiz-btn">Begin Assessment</button>
+                                    </div>
+                                </div>
+
+                                <!-- Question 1 -->
+                                <div class="quiz-step" id="quiz-step-q1" data-question="1">
+                                    <div class="quiz-progress-bar"><div class="progress" style="width: 33%"></div></div>
+                                    <span class="quiz-step-counter">QUESTION 1 OF 3</span>
+                                    <h4 class="quiz-question">Which core activity sparks your interest most?</h4>
+                                    <div class="quiz-options">
+                                        <button class="quiz-opt" data-points="tech">Designing neural nets and robotic code structures</button>
+                                        <button class="quiz-opt" data-points="business">Uncovering market anomalies using mathematical data</button>
+                                        <button class="quiz-opt" data-points="design">Building immersive sensory rooms and virtual worlds</button>
+                                    </div>
+                                </div>
+
+                                <!-- Question 2 -->
+                                <div class="quiz-step" id="quiz-step-q2" data-question="2">
+                                    <div class="quiz-progress-bar"><div class="progress" style="width: 66%"></div></div>
+                                    <span class="quiz-step-counter">QUESTION 2 OF 3</span>
+                                    <h4 class="quiz-question">How do you prefer solving complex challenges?</h4>
+                                    <div class="quiz-options">
+                                        <button class="quiz-opt" data-points="tech">Prototyping automated sensors and software engines</button>
+                                        <button class="quiz-opt" data-points="business">Structuring predictive decision frameworks and systems</button>
+                                        <button class="quiz-opt" data-points="design">Exploring visual mappings and human-centered feedback loops</button>
+                                    </div>
+                                </div>
+
+                                <!-- Question 3 -->
+                                <div class="quiz-step" id="quiz-step-q3" data-question="3">
+                                    <div class="quiz-progress-bar"><div class="progress" style="width: 100%"></div></div>
+                                    <span class="quiz-step-counter">QUESTION 3 OF 3</span>
+                                    <h4 class="quiz-question">What is your ultimate project goal?</h4>
+                                    <div class="quiz-options">
+                                        <button class="quiz-opt" data-points="tech">Creating functional autonomous systems that act</button>
+                                        <button class="quiz-opt" data-points="business">Deploying corporate strategy powered by algorithms</button>
+                                        <button class="quiz-opt" data-points="design">Reimagining spatial user experiences across mixed mediums</button>
+                                    </div>
+                                </div>
+
+                                <!-- Result State -->
+                                <div class="quiz-step" id="quiz-step-result">
+                                    <div class="quiz-result-box">
+                                        <div class="congratulations-icon">
+                                            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                            </svg>
+                                        </div>
+                                        <h3>Recommended Department</h3>
+                                        <h2 class="result-title gradient-text">Engineering & Technology</h2>
+                                        <p class="result-description">You have a strong affinity for physical models, automated code architectures, and analytical logic maps. We recommend reviewing our specialized B.S. Software & Neural Systems track or joining our advanced Robotics Sandbox research projects.</p>
+                                        <div class="result-actions">
+                                            <button class="btn btn-secondary restart-quiz-btn">Retake Quiz</button>
+                                            <button class="btn btn-primary quiz-apply-link">Apply Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TUITION ESTIMATOR PANE -->
+                        <div class="hub-pane" id="calc-pane">
+                            <div class="calculator-grid">
+                                <div class="calc-inputs">
+                                    <h3>Configure Enrollment</h3>
+                                    
+                                    <!-- Academic Stage -->
+                                    <div class="input-group-row">
+                                        <label class="input-label">Degree Level</label>
+                                        <div class="calc-pill-toggle">
+                                            <button class="pill-btn active" data-val="undergrad" data-calc="stage">Undergraduate</button>
+                                            <button class="pill-btn" data-val="grad" data-calc="stage">Graduate</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Credit Hours -->
+                                    <div class="input-group">
+                                        <div class="label-val-row">
+                                            <label class="input-label" for="credits-slider">Credit Hours (Per Semester)</label>
+                                            <span class="slider-display"><span id="credits-val">12</span> Credits</span>
+                                        </div>
+                                        <input type="range" id="credits-slider" min="3" max="18" value="12" class="premium-slider">
+                                        <div class="slider-bounds"><span>3 cr</span> <span>18 cr</span></div>
+                                    </div>
+
+                                    <!-- Residency Select -->
+                                    <div class="input-group">
+                                        <label class="input-label">Residency Status</label>
+                                        <div class="calc-pill-toggle">
+                                            <button class="pill-btn active" data-val="instate" data-calc="residency">In-State</button>
+                                            <button class="pill-btn" data-val="outstate" data-calc="residency">Out-of-State</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Housing Selection -->
+                                    <div class="input-group">
+                                        <label class="input-label" for="housing-select">Campus Housing Selection</label>
+                                        <select id="housing-select" class="premium-select">
+                                            <option value="none">No Housing (Commuter)</option>
+                                            <option value="standard" selected>Standard Shared Residence</option>
+                                            <option value="premium">Premium Innovation Suite</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Scholarships / Aid -->
+                                    <div class="input-group">
+                                        <div class="label-val-row">
+                                            <label class="input-label" for="aid-slider">Aetheria Excellence Scholarship</label>
+                                            <span class="slider-display">$<span id="aid-val">1500</span></span>
+                                        </div>
+                                        <input type="range" id="aid-slider" min="0" max="6000" step="500" value="1500" class="premium-slider">
+                                        <div class="slider-bounds"><span>$0</span> <span>$6,000</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="calc-results">
+                                    <div class="calculator-visualization">
+                                        <svg class="progress-ring" width="180" height="180">
+                                            <circle class="progress-ring-bg" stroke="var(--bg-card-border)" stroke-width="12" fill="transparent" r="70" cx="90" cy="90"></circle>
+                                            <circle class="progress-ring-circle" stroke="var(--primary-glow)" stroke-width="12" fill="transparent" r="70" cx="90" cy="90" stroke-linecap="round"></circle>
+                                        </svg>
+                                        <div class="visualization-content">
+                                            <span class="est-label">SEMESTER TOTAL</span>
+                                            <span class="est-price" id="calc-price-display">$0</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="price-breakdown">
+                                        <div class="breakdown-item">
+                                            <span>Base Tuition</span>
+                                            <span id="bd-tuition" class="font-alt">$0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Housing & Meal Pack</span>
+                                            <span id="bd-housing" class="font-alt">$0</span>
+                                        </div>
+                                        <div class="breakdown-item discount">
+                                            <span>Excellence Merit Aid</span>
+                                            <span id="bd-aid" class="font-alt">-$0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMMERSIVE CAMPUS & LAB GALLERY -->
+        <section class="campus-gallery" id="campus-gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag font-alt">CAMPUS ENVIRONMENTS</span>
+                    <h2 class="section-title">A Visual Journey</h2>
+                    <p class="section-subtitle">Take a closer look at the physical spaces driving student success and research breakthrough programs.</p>
+                </div>
+
+                <div class="gallery-tabs-wrap scroll-reveal">
+                    <div class="filter-tabs">
+                        <button class="gallery-tab active" data-gfilter="all">All Spaces</button>
+                        <button class="gallery-tab" data-gfilter="labs">Labs & Tech</button>
+                        <button class="gallery-tab" data-gfilter="study">Academics</button>
+                        <button class="gallery-tab" data-gfilter="social">Campus Hubs</button>
+                    </div>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery-grid scroll-reveal">
+                    <!-- Item 1 (Labs) -->
+                    <div class="gallery-item" data-category="labs">
+                        <div class="gallery-img-mock img-lab-1">
+                            <div class="img-mesh-blend lab-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">Cryo-Supercomputing Suite</h4>
+                            <p class="gallery-item-tag">LABS & TECH</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 (Study) -->
+                    <div class="gallery-item" data-category="study">
+                        <div class="gallery-img-mock img-study-1">
+                            <div class="img-mesh-blend study-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">The Helix Lecture Hall</h4>
+                            <p class="gallery-item-tag">ACADEMICS</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 (Social) -->
+                    <div class="gallery-item" data-category="social">
+                        <div class="gallery-img-mock img-social-1">
+                            <div class="img-mesh-blend social-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">Aero Commons & Hub</h4>
+                            <p class="gallery-item-tag">CAMPUS HUBS</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 (Labs) -->
+                    <div class="gallery-item" data-category="labs">
+                        <div class="gallery-img-mock img-lab-2">
+                            <div class="img-mesh-blend lab-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">Autonomous Drone Sandbox</h4>
+                            <p class="gallery-item-tag">LABS & TECH</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 (Study) -->
+                    <div class="gallery-item" data-category="study">
+                        <div class="gallery-img-mock img-study-2">
+                            <div class="img-mesh-blend study-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">Silicon Innovation Labs</h4>
+                            <p class="gallery-item-tag">ACADEMICS</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 (Social) -->
+                    <div class="gallery-item" data-category="social">
+                        <div class="gallery-img-mock img-social-2">
+                            <div class="img-mesh-blend social-color"></div>
+                            <div class="img-scanner-line"></div>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-item-title">Zen Amphitheatre</h4>
+                            <p class="gallery-item-tag">CAMPUS HUBS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT TESTIMONIALS -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header center-align">
+                    <span class="section-tag font-alt">STUDENT EXPERIENCE</span>
+                    <h2 class="section-title">The Voices of Aetheria</h2>
+                    <p class="section-subtitle">Read firsthand insights from students navigating rigorous pathways and launching pioneering ideas.</p>
+                </div>
+
+                <div class="testimonials-slider scroll-reveal">
+                    <div class="testimonial-card glass-card">
+                        <div class="quote-symbol">“</div>
+                        <p class="testimonial-text">The MSBA curriculum at Aetheria was incredibly dense and rigorous. Combining predictive data modeling with real industry portfolios allowed me to secure an analyst position before graduation.</p>
+                        <div class="testimonial-user">
+                            <div class="user-avatar val-avatar">M</div>
+                            <div class="user-info">
+                                <h4 class="user-name">Madhav Polavarapu</h4>
+                                <p class="user-degree">M.S. Business Analytics, Class of 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call-to-action Section -->
+        <section class="cta-section">
+            <div class="cta-grid-bg"></div>
+            <div class="container">
+                <div class="cta-box glass-card scroll-reveal">
+                    <h2 class="cta-title">Ready to Orchestrate Your Future?</h2>
+                    <p class="cta-text">Applications for the next cohort are currently open. Join a community of researchers, builders, and designers shaping next-generation systems.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary btn-lg glow-btn open-apply-btn-2">Apply Instantly</button>
+                        <a href="#interactive-hub" class="btn btn-secondary btn-lg">Explore Scholarships</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MAIN FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo-area">
+                        <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                        </svg>
+                        <span class="logo-text">AETHERIA<span class="accent-text">.</span></span>
+                    </a>
+                    <p class="brand-desc">A premium technological institution preparing innovative leaders to build and manage tomorrow's digital infrastructure.</p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="links-col">
+                        <h4>Academics</h4>
+                        <a href="#programs">Engineering</a>
+                        <a href="#programs">Data Analytics</a>
+                        <a href="#programs">Spatial Design</a>
+                        <a href="#programs">Tuition Estimator</a>
+                    </div>
+                    <div class="links-col">
+                        <h4>Facilities</h4>
+                        <a href="#labs">Quantum Lab</a>
+                        <a href="#labs">Robotics Sandbox</a>
+                        <a href="#labs">Bio-Genetics Suite</a>
+                        <a href="#campus-gallery">Helix Lecture Hall</a>
+                    </div>
+                    <div class="links-col">
+                        <h4>Institution</h4>
+                        <a href="#">About ASU</a>
+                        <a href="#">Research Mandate</a>
+                        <a href="#">Career Services</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Aetheria State University. All systems running.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Github">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLASSMORPHIC APPLY MODAL -->
+    <div class="apply-modal" id="apply-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-wrapper">
+            <div class="glass-card modal-container">
+                <button id="close-modal-btn" class="icon-btn modal-close" aria-label="Close Modal">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span class="modal-badge font-alt">ADMISSION PORTAL</span>
+                        <h2 class="modal-title">Submit Quick Inquiry</h2>
+                        <p class="modal-subtitle">Fill in the short credentials form below to start your Aetheria journey.</p>
+                    </div>
+
+                    <!-- Step Form Progress Bar -->
+                    <div class="modal-steps-indicator">
+                        <div class="step-dot active" data-step="1">1</div>
+                        <div class="step-line"></div>
+                        <div class="step-dot" data-step="2">2</div>
+                        <div class="step-line"></div>
+                        <div class="step-dot" data-step="3">3</div>
+                    </div>
+
+                    <!-- Form Element -->
+                    <form id="apply-form" class="modal-form">
+                        <!-- Step 1: Core Personal Details -->
+                        <div class="form-step active" data-step="1">
+                            <div class="input-group">
+                                <label for="fullname" class="input-label">Full Legal Name</label>
+                                <input type="text" id="fullname" placeholder="John Doe" class="premium-input" required>
+                                <span class="validation-message"></span>
+                            </div>
+                            <div class="input-group">
+                                <label for="email" class="input-label">Electronic Mail (Email)</label>
+                                <input type="email" id="email" placeholder="johndoe@university.edu" class="premium-input" required>
+                                <span class="validation-message"></span>
+                            </div>
+                            <div class="modal-actions-row">
+                                <div></div>
+                                <button type="button" class="btn btn-primary modal-next-btn">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Academic Goals -->
+                        <div class="form-step" data-step="2">
+                            <div class="input-group">
+                                <label for="modal-program-select" class="input-label">Target Field of Study</label>
+                                <select id="modal-program-select" class="premium-select">
+                                    <option value="neural">B.S. Software & Neural Systems</option>
+                                    <option value="msba" selected>M.S. Business Analytics (MSBA)</option>
+                                    <option value="robotics">M.S. Robotics & Cybernetics</option>
+                                    <option value="vr">B.A. Immersive Design & VR Systems</option>
+                                    <option value="qfin">B.S. Quantitative Finance</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="grad-year" class="input-label">Expected Enrollment Term</label>
+                                <select id="grad-year" class="premium-select">
+                                    <option value="fall2026">Fall Term 2026</option>
+                                    <option value="spring2027">Spring Term 2027</option>
+                                    <option value="fall2027">Fall Term 2027</option>
+                                </select>
+                            </div>
+                            <div class="modal-actions-row">
+                                <button type="button" class="btn btn-secondary modal-prev-btn">Back</button>
+                                <button type="button" class="btn btn-primary modal-next-btn">Review</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Confirmation -->
+                        <div class="form-step" data-step="3">
+                            <div class="review-box">
+                                <div class="review-row">
+                                    <span class="lbl">Name:</span>
+                                    <span class="val" id="review-name">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="lbl">Email:</span>
+                                    <span class="val" id="review-email">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="lbl">Program:</span>
+                                    <span class="val" id="review-program">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="lbl">Term:</span>
+                                    <span class="val" id="review-term">-</span>
+                                </div>
+                            </div>
+                            <div class="consent-checkbox">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="consent-check" required>
+                                    <span class="checkmark"></span>
+                                    I certify that the information supplied is correct and I consent to receive Aetheria enrollment notifications.
+                                </label>
+                                <span class="validation-message" id="consent-msg"></span>
+                            </div>
+                            <div class="modal-actions-row">
+                                <button type="button" class="btn btn-secondary modal-prev-btn">Back</button>
+                                <button type="submit" class="btn btn-primary glow-btn">Submit Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Success State -->
+                    <div class="form-success-state" id="form-success-state">
+                        <div class="success-ring-wrap">
+                            <div class="success-ring-circ">
+                                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="var(--primary-glow)" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Application Submitted!</h3>
+                        <p>Thank you. Your academic records are being reviewed by Aetheria's automated admitting engines. We have sent an institutional ticket to your email address.</p>
+                        <button type="button" id="close-success-btn" class="btn btn-primary">Return to Portal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Import -->
+    <script src="app.js"></script>
+</body>
+</html>
